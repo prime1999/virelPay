@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/fulfillment/sweep", "schedule": "0 6 * * *" }
+  ]
+}

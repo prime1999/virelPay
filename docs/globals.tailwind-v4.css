@@ -1,0 +1,142 @@
+/* docs/globals.tailwind-v4.css  (Tailwind CSS v4)
+ *
+ * Use this ONLY if your project is on Tailwind v4: its old globals.css started
+ * with  @import "tailwindcss";  and it has no tailwind.config.ts.
+ * Copy it over app/globals.css.
+ *
+ * Virel is dark-only with a green accent. The colours below are read by shadcn
+ * components (Sheet, DropdownMenu, Input); our own screens use explicit values.
+ */
+@import "tailwindcss";   -> Tailwind v4 (use this file)
+ *   If your old globals.css started with  @tailwind base;  and you have a
+ *   tailwind.config.ts, you are on v3: use docs/globals.tailwind-v3.css instead.
+ */
+@import "tailwindcss";
+
+/* Makes the `dark:` variant follow the .dark class on <html>. */
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------
+ * Theme colours (read by shadcn components such as Sheet, DropdownMenu,
+ * Input). Our own screens use explicit green/charcoal values, so these
+ * simply make the shadcn parts match them.
+ * --------------------------------------------------------------- */
+:root {
+  --radius: 0.75rem;
+
+  --background: #0a0d0b;
+  --foreground: #f4f7f5;
+
+  --card: #101612;
+  --card-foreground: #f4f7f5;
+
+  --popover: #121815;
+  --popover-foreground: #f4f7f5;
+
+  /* the Virel green */
+  --primary: #4ade80;
+  --primary-foreground: #052e16;
+
+  --secondary: #1a221d;
+  --secondary-foreground: #f4f7f5;
+
+  --muted: #161d19;
+  --muted-foreground: #8a9a91;
+
+  --accent: #1b2620;
+  --accent-foreground: #f4f7f5;
+
+  --destructive: #ef4444;
+
+  --border: #1f2a24;
+  --input: #1f2a24;
+  --ring: #4ade80;
+}
+
+/* Maps the variables above to Tailwind utilities (bg-background, text-primary, ...). */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    color-scheme: dark; /* dark scrollbars, form controls and autofill */
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Green text selection */
+  ::selection {
+    background: rgba(74, 222, 128, 0.3);
+    color: #fff;
+  }
+
+  /* Slim dark scrollbars (the chat and panels scroll a lot) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* People who asked their device for less motion get no animations or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Printing a receipt: white page, no dark background. */
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
